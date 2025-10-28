@@ -43,7 +43,7 @@ Citizen.CreateThread(function()
             if dst < 2.0 then
                 KIROW.notificationhelp(('Appuyez sur %s pour louer le véhicule (%s$)'):format(KIROW.key[1], data.settings.price))
                 if IsControlJustPressed(0, KIROW.key[2]) then
-                    TriggerServerEvent(KIROW.system.trigger..'CheckMoney', data.settings.model , data.settings.price, data.settings.spawn)
+                    TriggerServerEvent(KIROW.system.trigger..'CheckMoney', data.settings.model, data.settings.spawn)
                 end
             end
 
@@ -55,7 +55,7 @@ Citizen.CreateThread(function()
             if dst1 < 4.0 and veh ~= 0 then
                 KIROW.notificationhelp(('Appuyez sur %s pour rendre la location'):format(KIROW.key[1]))
                 if IsControlJustPressed(0, KIROW.key[2]) then
-                    KIROWDEV:DeleteVehicle(data.settings.refund, data.settings.price)
+                    KIROWDEV:DeleteVehicle(data.settings.refund)
                 end
             end
         end

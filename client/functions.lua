@@ -1,5 +1,6 @@
 KIROWDEV = {}
-local vehicleData = {}
+local vehicleData = nil
+
 function KIROWDEV:CreatePeds(model, animation, position)
     local model = GetHashKey(model)
     RequestModel(model)
@@ -41,29 +42,25 @@ function KIROWDEV:CreateVehicle(model, position)
     TaskWarpPedIntoVehicle(ped, vehicle, -1)
     SetVehicleNumberPlateText(vehicle, 'location')
     SetModelAsNoLongerNeeded(model)
-    vehicleData = {
-        entity = vehicle,
-        plate = GetVehicleNumberPlateText(vehicle)
-    }
+    vehicleData = vehicle
     KIROW.notification('~g~Vous venez de louez un véhicule')
 end
 
-function KIROWDEV.DeleteVehicle(boolean, price)
-    if not vehicleData.entity or not DoesEntityExist(vehicleData.entity) then
+function KIROWDEV.DeleteVehicle(boolean)
+    if not vehicleData or not DoesEntityExist(vehicleData) then
         KIROW.notification('~r~Aucun véhicule de location à rendre')
         return
     end
 
     local ped = PlayerPedId()
     local veh = GetVehiclePedIsIn(ped, false)
-    local plate = GetVehicleNumberPlateText(veh)
 
-    if veh ~= 0 and plate == vehicleData.plate then
-        DeleteEntity(vehicleData.entity)
-        vehicleData = {}
+    if veh == vehicleData then
         if boolean then
-            TriggerServerEvent(KIROW.system.trigger..'RefundMoney', price)
+            TriggerServerEvent(KIROW.system.trigger..'RefundMoney')
         end
+        DeleteEntity(vehicleData)
+        vehicleData = nil
         KIROW.notification('~g~Vous avez rendu le véhicule de location')
     else
         KIROW.notification('~r~Ce véhicule ne vous appartient pas')
@@ -85,4 +82,19 @@ function KIROWDEV:CreateText3D(texte, position, scale)
         AddTextComponentSubstringPlayerName(texte)
         EndTextCommandDisplayText(_x, _y)
     end
+end
+
+if KIROW.refundCrash then
+    Citizen.CreateThread(function()
+        while true do
+            Wait(2000)
+            if vehicleData and DoesEntityExist(vehicleData) then
+                if IsEntityDead(vehicleData) then
+                    TriggerServerEvent(KIROW.system.trigger..'RefundMoney')
+                    vehicleData = nil
+                    KIROW.notification("~r~Votre véhicule de location a été détruit, vous avez été remboursé à moitié")
+                end
+            end
+        end
+    end)
 end

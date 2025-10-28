@@ -1,7 +1,9 @@
 KIROW = {}
 
-KIROW.debug = false
+KIROW.debug = true
 KIROW.key = {'~INPUT_CONTEXT~', 51} -- // Touch E \\ --
+KIROW.sign = '$'
+KIROW.refundCrash = true -- // Permet de rembourser le joueur lors d'un crash ou explosion \\ --
 KIROW.system = {
     trigger = 'kirowdev:',
     notification = 'lena:Notification'
@@ -27,7 +29,7 @@ KIROW.texte3D = {
 KIROW.blip = {
     id = 225,
     color = 5,
-    scale = 0.5,
+    scale = 0.8,
     texte = 'Location de véhicule'
 }
 
