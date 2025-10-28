@@ -1,5 +1,5 @@
 KIROWDEV = {}
-
+local vehicleData = {}
 function KIROWDEV:CreatePeds(model, animation, position)
     local model = GetHashKey(model)
     RequestModel(model)
@@ -41,14 +41,32 @@ function KIROWDEV:CreateVehicle(model, position)
     TaskWarpPedIntoVehicle(ped, vehicle, -1)
     SetVehicleNumberPlateText(vehicle, 'location')
     SetModelAsNoLongerNeeded(model)
+    vehicleData = {
+        entity = vehicle,
+        plate = GetVehicleNumberPlateText(vehicle)
+    }
     KIROW.notification('~g~Vous venez de louez un véhicule')
 end
 
-function KIROWDEV.DeleteVehicle()
-    local veh = GetVehiclePedIsIn(PlayerPedId(), false)
-    if veh ~= 0 then
-        DeleteEntity(veh)
-        KIROW.notification('~r~Vous avez rendu le véhicule de location')
+function KIROWDEV.DeleteVehicle(boolean, price)
+    if not vehicleData.entity or not DoesEntityExist(vehicleData.entity) then
+        KIROW.notification('~r~Aucun véhicule de location à rendre')
+        return
+    end
+
+    local ped = PlayerPedId()
+    local veh = GetVehiclePedIsIn(ped, false)
+    local plate = GetVehicleNumberPlateText(veh)
+
+    if veh ~= 0 and plate == vehicleData.plate then
+        DeleteEntity(vehicleData.entity)
+        vehicleData = {}
+        if boolean then
+            TriggerServerEvent(KIROW.system.trigger..'RefundMoney', price)
+        end
+        KIROW.notification('~g~Vous avez rendu le véhicule de location')
+    else
+        KIROW.notification('~r~Ce véhicule ne vous appartient pas')
     end
 end
 

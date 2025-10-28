@@ -52,13 +52,10 @@ Citizen.CreateThread(function()
                 sleep = 0
                 KIROWDEV:CreateMarker(KIROW.marker.id, data.settings.delete, KIROW.marker.scale, KIROW.marker.color)
             end
-            if dst1 < 2.0 and veh ~= 0 then
+            if dst1 < 4.0 and veh ~= 0 then
                 KIROW.notificationhelp(('Appuyez sur %s pour rendre la location'):format(KIROW.key[1]))
                 if IsControlJustPressed(0, KIROW.key[2]) then
-                    if data.settings.refund then
-                        TriggerServerEvent(KIROW.system.trigger..'RefundMoney', data.settings.price)
-                    end
-                    KIROWDEV:DeleteVehicle()
+                    KIROWDEV:DeleteVehicle(data.settings.refund, data.settings.price)
                 end
             end
         end

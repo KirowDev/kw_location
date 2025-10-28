@@ -13,9 +13,9 @@ KIROW.framework = {
 
 KIROW.marker = {
     id = 23,
-    scale = vector3(2.0, 2.0, 2.0),
+    scale = vector3(10.0, 10.0, 10.0),
     color = {r = 255, g = 255, b = 255, a = 150},
-    affichage = 10.0
+    affichage = 15.0
 }
 
 KIROW.texte3D = {
@@ -27,7 +27,7 @@ KIROW.texte3D = {
 KIROW.blip = {
     id = 225,
     color = 5,
-    scale = 0.8,
+    scale = 0.5,
     texte = 'Location de véhicule'
 }
 
@@ -41,13 +41,25 @@ end
 
 KIROW.builder = {
     {
-        position = {x = 2120.577, y = 4816.136, z = 41.257, heading = 206.905},
+        position = {x = 3373.586, y = 5183.497, z = 1.460, heading = 83.730},
         ped = 's_m_y_airworker',
         animation = 'WORLD_HUMAN_AA_SMOKE',
         settings = {
-            model = 'revolter',
-            spawn = {x = 2122.457, y = 4812.095, z = 41.196, heading = 117.997},
-            delete = {x = 2122.521, y = 4812.079, z = 41.196},
+            model = 'tug',
+            spawn = {x = 3391.827, y = 5207.058, z = 2.890, heading = 266.898},
+            delete = {x = 3391.827, y = 5207.058, z = 2.890},
+            price = 250,
+            refund = true -- // Rend la moitier du prix d'origine
+        }
+    },
+    {
+        position = {x = 3323.569, y = 5154.341, z = 18.285, heading = 215.537},
+        ped = 's_m_y_airworker',
+        animation = 'WORLD_HUMAN_AA_SMOKE',
+        settings = {
+            model = 'adder',
+            spawn = {x = 3326.333, y = 5150.575, z = 18.307, heading = 121.205},
+            delete = {x = 3326.352, y = 5150.575, z = 18.307},
             price = 250,
             refund = true -- // Rend la moitier du prix d'origine
         }
