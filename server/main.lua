@@ -44,7 +44,7 @@ AddEventHandler(KIROW.system.trigger..'CheckMoney', function(model, spawn)
     }
 
     TriggerClientEvent(KIROW.system.trigger..'CreateVehicleLocation', src, model, spawn)
-    KIROWDEV:debug(('[SERVER] %s a loué %s pour %s$'):format(GetPlayerName(src), model, price))
+    KIROWDEV:debug(('[SERVER] %s a loué %s pour %s%s'):format(GetPlayerName(src), model, price, KIROW.sign))
 end)
 
 RegisterServerEvent(KIROW.system.trigger..'RefundMoney')
@@ -62,8 +62,8 @@ AddEventHandler(KIROW.system.trigger..'RefundMoney', function(refund)
     xPlayer.addMoney(Amount)
 
     rentals[src].refunded = true
-    TriggerClientEvent(KIROW.system.notification, src, '~g~Vous avez été remboursé de '..Amount..'$')
-    KIROWDEV:debug(('[SERVER] %s remboursé de %s$'):format(GetPlayerName(src), Amount))
+    TriggerClientEvent(KIROW.system.notification, src, '~g~Vous avez été remboursé de '..Amount..''..KIROW.sign)
+    KIROWDEV:debug(('[SERVER] %s remboursé de %s%s'):format(GetPlayerName(src), Amount, KIROW.sign))
 end)
 
 AddEventHandler('playerDropped', function()
@@ -75,7 +75,7 @@ AddEventHandler('playerDropped', function()
             local xPlayer = ESX.GetPlayerFromId(src)
             if xPlayer then
                 xPlayer.addMoney(Amount)
-                KIROWDEV:debug(('[SERVER] %s déconnecté → refund automatique de %s$'):format(GetPlayerName(src), Amount))
+                KIROWDEV:debug(('[SERVER] %s déconnecté → refund automatique de %s%s'):format(GetPlayerName(src), Amount, KIROW.sign))
             end
         end
     end

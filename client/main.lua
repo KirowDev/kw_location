@@ -41,7 +41,7 @@ Citizen.CreateThread(function()
                 KIROWDEV:CreateText3D(KIROW.texte3D.texte..' '..data.settings.model, data.position, KIROW.texte3D.scale)
             end
             if dst < 2.0 then
-                KIROW.notificationhelp(('Appuyez sur %s pour louer le véhicule (%s$)'):format(KIROW.key[1], data.settings.price))
+                KIROW.notificationhelp(('Appuyez sur %s pour louer le véhicule (%s%s)'):format(KIROW.key[1], data.settings.price, KIROW.sign))
                 if IsControlJustPressed(0, KIROW.key[2]) then
                     TriggerServerEvent(KIROW.system.trigger..'CheckMoney', data.settings.model, data.settings.spawn)
                 end
